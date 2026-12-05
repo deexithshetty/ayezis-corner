@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const LETTER_HEADING = 'A Note From Maliha';
+const LETTER_HEADING = 'A Note From the Founder';
 
 const LETTER_PARAGRAPHS = [
   'Ayezis Corner is more than a business to me — it’s a creative journey that began in November 2020. As a woman entrepreneur, freelancer, daughter, wife and mom, I’ve built this space around something I truly love: helping people express their feelings through thoughtful gifts and meaningful celebrations.',
@@ -9,7 +9,7 @@ const LETTER_PARAGRAPHS = [
 ];
 
 const SIGNATURE_CLOSING = 'With love,';
-const LETTER_SIGNATURE = 'Maliha';
+const LETTER_SIGNATURE = 'Maliha Zishan';
 
 // Persist playback state across scrolls/re-mounts within a single page visit
 let hasPlayedFounderLetter = false;
@@ -206,32 +206,32 @@ const FountainPenSvg: React.FC<{ className?: string }> = ({ className = 'w-10 h-
 
 /**
  * Natural calligraphic vertical offset curve approximating the stroke rhythm
- * of cursive "Maliha" (M peaks -> a -> tall l loop -> i -> tall h arch -> a tail).
+ * of cursive "Maliha Zishan".
  */
 const signatureStrokeOffset = (t: number, height: number): { dy: number; tilt: number } => {
   let yNorm = 0;
-  if (t < 0.28) {
-    const p = t / 0.28;
+  if (t < 0.14) {
+    const p = t / 0.14;
     yNorm = -0.62 * Math.abs(Math.sin(p * Math.PI * 2));
-  } else if (t < 0.44) {
-    const p = (t - 0.28) / 0.16;
-    yNorm = -0.26 * Math.sin(p * Math.PI);
-  } else if (t < 0.58) {
-    const p = (t - 0.44) / 0.14;
-    yNorm = -0.68 * Math.sin(p * Math.PI);
-  } else if (t < 0.70) {
-    const p = (t - 0.58) / 0.12;
-    yNorm = -0.24 * Math.sin(p * Math.PI);
-  } else if (t < 0.86) {
-    const p = (t - 0.70) / 0.16;
-    yNorm = -0.62 * Math.sin(p * Math.PI * 1.25);
+  } else if (t < 0.28) {
+    const p = (t - 0.14) / 0.14;
+    yNorm = -0.58 * Math.sin(p * Math.PI * 1.4);
+  } else if (t < 0.45) {
+    const p = (t - 0.28) / 0.17;
+    yNorm = -0.52 * Math.sin(p * Math.PI * 1.3);
+  } else if (t < 0.65) {
+    const p = (t - 0.45) / 0.20;
+    yNorm = -0.66 * Math.sin(p * Math.PI * 1.6);
+  } else if (t < 0.84) {
+    const p = (t - 0.65) / 0.19;
+    yNorm = -0.58 * Math.sin(p * Math.PI * 1.4);
   } else {
-    const p = (t - 0.86) / 0.14;
+    const p = (t - 0.84) / 0.16;
     yNorm = -0.22 * Math.sin(p * Math.PI);
   }
 
-  const tilt = -5 + Math.cos(t * Math.PI * 7) * 4.5;
-  return { dy: yNorm * height * 0.55, tilt };
+  const tilt = -5 + Math.cos(t * Math.PI * 10) * 4.2;
+  return { dy: yNorm * height * 0.52, tilt };
 };
 
 export const FounderLetterSection: React.FC = () => {
@@ -239,6 +239,7 @@ export const FounderLetterSection: React.FC = () => {
   const closingRef = useRef<HTMLSpanElement | null>(null);
   const signatureBoxRef = useRef<HTMLDivElement | null>(null);
   const signatureTextRef = useRef<HTMLSpanElement | null>(null);
+  const flourishSvgRef = useRef<SVGSVGElement | null>(null);
   const penRef = useRef<HTMLDivElement | null>(null);
   const startedRef = useRef(false);
 
@@ -315,7 +316,7 @@ export const FounderLetterSection: React.FC = () => {
 
       const closingDuration = 620;
       const penArriveDuration = 340;
-      const signatureDuration = 1400;
+      const signatureDuration = 1750;
       const flourishDuration = 1050;
 
       const positionPenOnSignature = (
@@ -414,8 +415,11 @@ export const FounderLetterSection: React.FC = () => {
           if (sigBox && sigText) {
             const boxRect = sigBox.getBoundingClientRect();
             const textRect = sigText.getBoundingClientRect();
+            const flourishRect = flourishSvgRef.current?.getBoundingClientRect();
             const startX = textRect.left - boxRect.left + 3;
-            const flourishWidth = Math.max(textRect.width + 26, 128);
+            const flourishWidth = flourishRect
+              ? flourishRect.width
+              : Math.max(textRect.width, 176);
             const flourishY = textRect.bottom - boxRect.top + 8;
 
             const penX = startX + flourishWidth * ease;
@@ -564,7 +568,7 @@ export const FounderLetterSection: React.FC = () => {
 
               <div className="space-y-3">
                 <span className="block text-[11px] font-semibold tracking-[0.22em] uppercase text-[#A9823F]">
-                  Founder&rsquo;s Note
+                  Founder&rsquo;s Story
                 </span>
 
                 <h3 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-light text-[#32070F] tracking-tight leading-[1.15]">
@@ -575,8 +579,8 @@ export const FounderLetterSection: React.FC = () => {
                   <p className="text-base sm:text-lg font-medium text-[#32070F]">
                     Meet the founder,
                   </p>
-                  <p className="font-serif text-3xl sm:text-4xl italic text-[#7D1D2C]">
-                    Maliha.
+                  <p className="font-serif text-3xl sm:text-4xl italic text-[#7D1D2C] leading-tight">
+                    Maliha Zishan.
                   </p>
                 </div>
               </div>
@@ -590,7 +594,7 @@ export const FounderLetterSection: React.FC = () => {
 
             {/* Right Column: Personal Handwritten Letter Stationery */}
             <div className="relative lg:col-span-7 space-y-4 lg:border-l lg:border-[#DFBE7A]/40 lg:pl-11">
-              {/* Handwritten Script Heading: "A Note From Maliha" */}
+              {/* Handwritten Script Heading: "A Note From the Founder" */}
               <div className="pb-1">
                 <p
                   className={`font-script text-4xl sm:text-[2.85rem] text-[#7D1D2C] leading-[1.15] tracking-normal inline-block transition-all duration-[1400ms] ease-out motion-reduce:transition-none motion-reduce:transform-none ${
@@ -618,8 +622,8 @@ export const FounderLetterSection: React.FC = () => {
                 ))}
               </div>
 
-              {/* Handwritten Closing "With love," + Animated Fountain Pen Writing "Maliha" + Gold Flourish */}
-              <div ref={signatureBoxRef} className="relative pt-3 inline-flex flex-col items-start">
+              {/* Handwritten Closing "With love," + Animated Fountain Pen Writing "Maliha Zishan" + Gold Flourish */}
+              <div ref={signatureBoxRef} className="relative pt-3 inline-flex flex-col items-start max-w-full">
                 {/* Animated fountain pen writing the signature & gold flourish */}
                 {!skipAnimation && !penResting && (
                   <div
@@ -640,10 +644,10 @@ export const FounderLetterSection: React.FC = () => {
                   {SIGNATURE_CLOSING}
                 </span>
 
-                <div className="flex items-end gap-2">
+                <div className="flex items-end gap-2 max-w-full">
                   <span
                     ref={signatureTextRef}
-                    className="font-script text-4xl sm:text-5xl text-[#7D1D2C] leading-none pr-1.5 inline-block"
+                    className="font-script text-[2rem] sm:text-[2.6rem] text-[#7D1D2C] leading-none pr-1.5 inline-block whitespace-nowrap"
                     style={{ opacity: skipAnimation ? 1 : 0 }}
                   >
                     {LETTER_SIGNATURE}
@@ -652,7 +656,7 @@ export const FounderLetterSection: React.FC = () => {
                   {/* Resting fountain pen settles gracefully beside the signature */}
                   <span
                     aria-hidden="true"
-                    className={`inline-block -mb-1 transition-opacity duration-500 motion-reduce:transition-none ${
+                    className={`inline-block -mb-1 shrink-0 transition-opacity duration-500 motion-reduce:transition-none ${
                       penResting ? 'opacity-90' : 'opacity-0'
                     }`}
                   >
@@ -662,14 +666,15 @@ export const FounderLetterSection: React.FC = () => {
 
                 {/* Subtle champagne-gold ink flourish drawn after signature completes */}
                 <svg
-                  viewBox="0 0 156 18"
+                  ref={flourishSvgRef}
+                  viewBox="0 0 216 18"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
-                  className="w-32 sm:w-36 h-4 mt-0.5 overflow-visible"
+                  className="w-44 sm:w-52 h-4 mt-0.5 overflow-visible"
                 >
                   <path
-                    d="M3 10 C32 3, 76 3.5, 118 9.5 C132 11.5, 145 10.5, 152 6.5 C144 13, 128 15, 112 12.5"
+                    d="M3 10 C44 3, 106 3.5, 168 9.5 C186 11.5, 204 10.5, 212 6.5 C202 13, 180 15, 158 12.5"
                     pathLength={100}
                     stroke="#C5A059"
                     strokeWidth="1.5"
